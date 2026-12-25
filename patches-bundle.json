@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-22T01:12:00",
   "description": "### 🐛 Bug Fixes\n\n* **Gboard:** **Backup & Restore**: fix the clipboard suggestion no longer appearing above the keyboard after importing **Gboard settings** from a Gboard personal data backup.\n  * Exported Gboard settings no longer include the time of the last clipboard suggestion you tapped, so a backup can't hide clips you copy later.\n  * If clipboard suggestions are already missing, import a backup again with **Gboard settings** selected, then tap **Restart Gboard** on the result page. Older backups that still contain this time work too.\n\n### 🐛 修復\n\n* **Gboard:** **備份與還原**：修復從 Gboard 個人化資料備份匯入 **Gboard 設定**後，鍵盤上方不再出現剪貼簿建議的問題。\n  * 匯出的 Gboard 設定不再包含上次點選剪貼簿建議的時間，備份不會再擋住之後複製的內容。\n  * 如果剪貼簿建議已經不見，重新匯入一次備份並勾選 **Gboard 設定**，再按結果頁的**重新啟動 Gboard** 即可恢復；仍含這個時間的舊備份也可以使用。",
-  "download_url": "https://github.com/jasonwu1994/Gboard-patches/releases/download/v5.1.1/patches-5.1.1.mpp",
+  "download_url": "https://github.com/prakersh/Gboard-patches/releases/download/v5.1.1/patches-5.1.1.mpp",
   "signature_download_url": "",
   "version": "5.1.1"
 }
