@@ -3,6 +3,7 @@ package dev.jason.gboardpatches.extension.clipboard;
 import android.database.Cursor;
 
 import java.util.List;
+import java.util.Set;
 
 final class GboardClipboardRetentionFeature {
     private final GboardClipboardRuntimeSupport support;
@@ -37,9 +38,22 @@ final class GboardClipboardRetentionFeature {
             long overrideCutoff,
             long primaryTimestamp,
             List<Long> out) {
+        collectExpiredUnpinnedIds(handles, dataHandler, cursor, overrideCutoff,
+                primaryTimestamp, null, Long.MIN_VALUE, out);
+    }
+
+    void collectExpiredUnpinnedIds(
+            GboardClipboardRuntimeSupport.ReflectionHandles handles,
+            Object dataHandler,
+            Cursor cursor,
+            long overrideCutoff,
+            long primaryTimestamp,
+            Set<Long> transcriptIds,
+            long transcriptCutoff,
+            List<Long> out) {
         support.runSafely("collect expired clipboard ids", () -> {
             collectExpiredUnpinnedIdsUnsafe(handles, dataHandler, cursor, overrideCutoff,
-                    primaryTimestamp, out);
+                    primaryTimestamp, transcriptIds, transcriptCutoff, out);
         });
     }
 
@@ -49,6 +63,8 @@ final class GboardClipboardRetentionFeature {
             Cursor cursor,
             long overrideCutoff,
             long primaryTimestamp,
+            Set<Long> transcriptIds,
+            long transcriptCutoff,
             List<Long> out) throws Throwable {
         if (cursor == null || cursor.isClosed() || cursor.getCount() == 0) {
             return;
@@ -58,9 +74,15 @@ final class GboardClipboardRetentionFeature {
         cursor.moveToFirst();
         while (!cursor.isAfterLast()) {
             long timestamp = cursor.getLong(timestampColumn);
-            if (timestamp < overrideCutoff && timestamp != primaryTimestamp) {
+            long id = cursor.getLong(idColumn);
+            boolean transcript = transcriptIds != null
+                    && transcriptIds.contains(Long.valueOf(id));
+            boolean expired = transcript
+                    ? timestamp < transcriptCutoff
+                    : timestamp < overrideCutoff && timestamp != primaryTimestamp;
+            if (expired) {
                 handles.dataHandlerCleanupCursorMethod.invoke(dataHandler, cursor);
-                out.add(Long.valueOf(cursor.getLong(idColumn)));
+                out.add(Long.valueOf(id));
             }
             cursor.moveToNext();
         }

@@ -6,6 +6,7 @@ import android.net.Uri;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 final class GboardClipboardPruneHookAdapter {
@@ -64,6 +65,9 @@ final class GboardClipboardPruneHookAdapter {
                 ? -1L
                 : System.currentTimeMillis() - settings.clipboardTtlMs;
 
+        long now = System.currentTimeMillis();
+        Set<Long> transcriptIds = GboardRamblerClipboardBackup.readTranscriptIds(context);
+        long transcriptCutoff = now - GboardRamblerClipboardBackup.TRANSCRIPT_TTL_MS;
         List<Long> expiredIds = new ArrayList<Long>();
         List<Long> overflowIds = new ArrayList<Long>();
         String unpinnedPreview = describeCursorRows(
@@ -78,12 +82,14 @@ final class GboardClipboardPruneHookAdapter {
         Cursor remainingUnpinnedCursor = null;
         try {
             unpinnedCursor = support.queryItemTypeCursor(handles, dataHandler, clipboardUri, 0);
-            if (settings.clipboardTtlMs >= 0L) {
+            if (settings.clipboardTtlMs >= 0L || !transcriptIds.isEmpty()) {
                 retentionFeature.collectExpiredUnpinnedIds(handles, dataHandler, unpinnedCursor,
-                        overrideCutoff, primaryTimestamp, expiredIds);
+                        overrideCutoff, primaryTimestamp, transcriptIds, transcriptCutoff,
+                        expiredIds);
             }
             if (!expiredIds.isEmpty()) {
                 deleteClipIds(handles, context, expiredIds);
+                GboardRamblerClipboardBackup.forgetTranscriptIds(context, expiredIds);
             }
         } finally {
             support.closeQuietly(unpinnedCursor);
@@ -100,6 +106,7 @@ final class GboardClipboardPruneHookAdapter {
                     allowedUnpinnedRetainCount, primaryTimestamp, overflowIds);
             if (!overflowIds.isEmpty()) {
                 deleteClipIds(handles, context, overflowIds);
+                GboardRamblerClipboardBackup.forgetTranscriptIds(context, overflowIds);
             }
         } finally {
             support.closeQuietly(remainingUnpinnedCursor);

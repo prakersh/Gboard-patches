@@ -343,6 +343,7 @@
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/advancedvoice/GboardAdvancedVoiceZhTwPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/advancedvoice/GboardS3AirplaneModePatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/rambler/GboardRamblerAutoStopPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/rambler/GboardRamblerClipboardBackupPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/rambler/GboardRamblerOfficialSelectorPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/shared/GboardFlagFamilyComposer.kt"
@@ -392,6 +393,7 @@
             "ADVANCED_VOICE_RUNTIME_FORMATTER_GATE",
             "RAMBLER_AUTO_STOP_RUNTIME_ON_SESSION_START",
             "RAMBLER_AUTO_STOP_RUNTIME_ON_SPEECH_LEVEL",
+            "RAMBLER_CLIPBOARD_BACKUP_RUNTIME_ON_RESULT",
             "S3_AIRPLANE_MODE_POLICY_SHOULD_OVERRIDE"
           ]
         }

@@ -29,6 +29,7 @@ import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePat
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrRuntimePatch
 import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerOfficialSelectorPatch
 import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerAutoStopPatch
+import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerClipboardBackupPatch
 import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardEdgeToEdgeKeyboardFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.signaturebypass.gboardSignatureBypassBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.roundedkeyboard.gboardRoundedKeyboardBytecodePatch
@@ -85,6 +86,7 @@ internal object GboardContributionWiring {
                     gboardAdvancedVoiceZhTwPatch,
                     gboardRamblerOfficialSelectorPatch,
                     gboardRamblerAutoStopPatch,
+                    gboardRamblerClipboardBackupPatch,
                     gboardS3AirplaneModePatch,
                 )
             },

@@ -14,6 +14,8 @@ public class GboardCursorTrackpadPreferenceTest {
     @Test public void localSwitchPromotesOnlyFalseWithoutPersistingOfficialPreference() {
         SharedPreferences prefs = RuntimeEnvironment.getApplication().getSharedPreferences("cursor1853", 0);
         prefs.edit().clear().commit();
+        assertTrue(GboardCursorTrackpadRuntime.applyPreference(false, prefs));
+        prefs.edit().putBoolean(GboardCursorTrackpadSettings.PREF_KEY_ENABLED, false).commit();
         assertFalse(GboardCursorTrackpadRuntime.applyPreference(false, prefs));
         prefs.edit().putBoolean(GboardCursorTrackpadSettings.PREF_KEY_ENABLED, true).commit();
         assertTrue(GboardCursorTrackpadRuntime.applyPreference(false, prefs));

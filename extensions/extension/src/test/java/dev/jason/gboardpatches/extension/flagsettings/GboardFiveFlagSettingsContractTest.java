@@ -44,8 +44,8 @@ public final class GboardFiveFlagSettingsContractTest {
     public void defaultsAndPreferenceKeysMatchTheAcceptedContract() {
         Assert.assertEquals("pref_force_cursor_trackpad_mode",
                 GboardCursorTrackpadSettings.PREF_KEY_ENABLED);
-        Assert.assertFalse(GboardCursorTrackpadSettings.DEFAULT_ENABLED);
-        Assert.assertFalse(GboardCursorTrackpadSettings.readEnabled(preferences));
+        Assert.assertTrue(GboardCursorTrackpadSettings.DEFAULT_ENABLED);
+        Assert.assertTrue(GboardCursorTrackpadSettings.readEnabled(preferences));
 
         Assert.assertEquals("pref_force_split_keyboard_enabled",
                 GboardSplitKeyboardSettings.PREF_KEY_ENABLED);

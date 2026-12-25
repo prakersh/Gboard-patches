@@ -68,7 +68,7 @@ public final class GboardClipboardRuntime {
     }
 
     public static boolean defaultShowExpiryCountdown() {
-        return true;
+        return false;
     }
 
     public static boolean defaultShowCreationTime() {

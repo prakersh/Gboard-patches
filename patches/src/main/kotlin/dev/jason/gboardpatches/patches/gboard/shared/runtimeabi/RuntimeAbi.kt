@@ -126,6 +126,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     RAMBLER_RUNTIME_UPDATE_OFFICIAL_SELECTION("Ldev/jason/gboardpatches/extension/rambler/GboardRamblerOfficialSelectionRuntime;->updateOfficialSelection(Z)V"),
     RAMBLER_AUTO_STOP_RUNTIME_ON_SESSION_START("Ldev/jason/gboardpatches/extension/rambler/GboardRamblerAutoStopRuntime;->onSessionStart(Landroid/content/Context;ZLjava/lang/Object;)Ljava/lang/Object;"),
     RAMBLER_AUTO_STOP_RUNTIME_ON_SPEECH_LEVEL("Ldev/jason/gboardpatches/extension/rambler/GboardRamblerAutoStopRuntime;->onSpeechLevel(ZI)Z"),
+    RAMBLER_CLIPBOARD_BACKUP_RUNTIME_ON_RESULT("Ldev/jason/gboardpatches/extension/clipboard/GboardRamblerClipboardBackup;->recordRamblerTranscript(Ljava/lang/String;Ljava/lang/String;)V"),
     S3_AIRPLANE_MODE_POLICY_SHOULD_OVERRIDE("Ldev/jason/gboardpatches/extension/advancedvoice/GboardS3AirplaneModePolicy;->shouldOverride(ZZLjava/lang/String;)Z"),
     ROUNDED_KEYBOARD_RUNTIME_APPLY_THEME_ADMISSION("Ldev/jason/gboardpatches/extension/roundedkeyboard/GboardRoundedKeyboardRuntime;->applyThemeAdmission(Z)Z"),
     ROUNDED_KEYBOARD_RUNTIME_RESOLVE_EFFECTIVE_RADII_DP("Ldev/jason/gboardpatches/extension/roundedkeyboard/GboardRoundedKeyboardRuntime;->resolveEffectiveRadiiDp(Ljava/lang/String;)[F"),

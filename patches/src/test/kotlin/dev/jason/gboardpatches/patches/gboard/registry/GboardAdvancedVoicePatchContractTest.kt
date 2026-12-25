@@ -7,6 +7,7 @@ import dev.jason.gboardpatches.patches.gboard.features.advancedvoice.gboardAdvan
 import dev.jason.gboardpatches.patches.gboard.features.advancedvoice.gboardS3AirplaneModePatch
 import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerOfficialSelectorPatch
 import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerAutoStopPatch
+import dev.jason.gboardpatches.patches.gboard.features.rambler.gboardRamblerClipboardBackupPatch
 import dev.jason.gboardpatches.patches.gboard.shared.gboardPatchesSettingsPatch
 import dev.jason.gboardpatches.patches.gboard.shared.generated.GboardTargetAdmission
 import java.nio.charset.StandardCharsets
@@ -51,6 +52,7 @@ class GboardAdvancedVoicePatchContractTest {
                 gboardAdvancedVoiceZhTwPatch,
                 gboardRamblerOfficialSelectorPatch,
                 gboardRamblerAutoStopPatch,
+                gboardRamblerClipboardBackupPatch,
                 gboardS3AirplaneModePatch,
             ),
             gboardAdvancedVoiceTypingPatch.dependencies.toList(),

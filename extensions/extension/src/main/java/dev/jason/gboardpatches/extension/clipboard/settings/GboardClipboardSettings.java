@@ -55,9 +55,9 @@ public final class GboardClipboardSettings {
             "pref_clipboard_content_max_lines_custom";
 
     public static final boolean DEFAULT_CLIPBOARD_ENABLED = true;
-    public static final boolean DEFAULT_CLIPBOARD_SHOW_COUNTDOWN = true;
+    public static final boolean DEFAULT_CLIPBOARD_SHOW_COUNTDOWN = false;
     public static final boolean DEFAULT_CLIPBOARD_SHOW_CREATION_TIME = false;
-    public static final boolean DEFAULT_CLIPBOARD_SHOW_ORDER_INDEX = true;
+    public static final boolean DEFAULT_CLIPBOARD_SHOW_ORDER_INDEX = false;
     public static final boolean DEFAULT_CLIPBOARD_SHOW_SENSITIVE_CONTENT = false;
     public static final boolean DEFAULT_CLIPBOARD_CARD_PREVIEW_LIMIT_ENABLED = false;
     public static final String DEFAULT_CLIPBOARD_ORDER_INDEX_MODE =

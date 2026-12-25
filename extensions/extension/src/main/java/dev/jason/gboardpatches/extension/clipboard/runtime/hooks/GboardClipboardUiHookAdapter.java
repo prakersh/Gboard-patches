@@ -2,6 +2,10 @@ package dev.jason.gboardpatches.extension.clipboard;
 
 import android.content.Context;
 import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.CheckBox;
 import android.widget.TextView;
 
 import java.lang.ref.WeakReference;
@@ -14,6 +18,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 final class GboardClipboardUiHookAdapter {
     private final GboardClipboardRuntimeSupport support;
@@ -25,6 +30,8 @@ final class GboardClipboardUiHookAdapter {
     private final GboardClipboardCardPreviewFeature cardPreviewFeature;
     private final GboardClipboardSensitiveContentFeature sensitiveContentFeature;
     private final GboardClipboardLoaderHookAdapter loaderHookAdapter;
+    private final Map<TextView, Integer> selectionBaseTopPadding = new WeakHashMap<>();
+    private static final int SELECTION_CLEARANCE_DP = 36;
 
     GboardClipboardUiHookAdapter(GboardClipboardRuntimeSupport support,
             GboardClipboardMaxCountFeature maxCountFeature,
@@ -72,6 +79,90 @@ final class GboardClipboardUiHookAdapter {
             support.registerContextFromReceiver(receiver);
             bindClipboardMetadataLabel(receiver, holderObject, position);
         });
+        support.runSafely("clear clipboard selection overlay from text", () -> {
+            if (receiver == null) {
+                return;
+            }
+            support.registerContextFromReceiver(receiver);
+            applySelectionOverlayClearance(receiver, holderObject);
+        });
+    }
+
+    private void applySelectionOverlayClearance(Object receiver, Object holderObject)
+            throws Throwable {
+        if (holderObject == null) {
+            return;
+        }
+        GboardClipboardRuntimeSupport.ReflectionHandles handles =
+                support.reflectionHandles(receiver.getClass().getClassLoader());
+        if (!handles.clipItemViewHolderClass.isInstance(holderObject)) {
+            return;
+        }
+        Object textViewObject = handles.clipItemViewHolderTextField.get(holderObject);
+        if (!(textViewObject instanceof TextView)) {
+            return;
+        }
+        TextView textView = (TextView) textViewObject;
+        CheckBox checkBox = findEnclosingCheckBox(textView);
+        boolean selecting = checkBox != null
+                && checkBox.getVisibility() == View.VISIBLE
+                && isEffectivelyVisible(checkBox);
+        Integer baseTopPadding = selectionBaseTopPadding.get(textView);
+        if (baseTopPadding == null) {
+            baseTopPadding = Integer.valueOf(textView.getPaddingTop());
+            selectionBaseTopPadding.put(textView, baseTopPadding);
+        }
+        int desiredTopPadding = selecting
+                ? baseTopPadding.intValue() + dpToPx(textView, SELECTION_CLEARANCE_DP)
+                : baseTopPadding.intValue();
+        if (textView.getPaddingTop() != desiredTopPadding) {
+            textView.setPadding(textView.getPaddingLeft(), desiredTopPadding,
+                    textView.getPaddingRight(), textView.getPaddingBottom());
+        }
+    }
+
+    private static CheckBox findEnclosingCheckBox(TextView textView) {
+        ViewParent parent = textView.getParent();
+        while (parent instanceof View) {
+            CheckBox found = findFirstCheckBox((View) parent);
+            if (found != null) {
+                return found;
+            }
+            parent = parent.getParent();
+        }
+        return null;
+    }
+
+    private static CheckBox findFirstCheckBox(View view) {
+        if (view instanceof CheckBox) {
+            return (CheckBox) view;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                CheckBox found = findFirstCheckBox(group.getChildAt(i));
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean isEffectivelyVisible(View view) {
+        View current = view;
+        while (current != null) {
+            if (current.getVisibility() != View.VISIBLE) {
+                return false;
+            }
+            ViewParent parent = current.getParent();
+            current = parent instanceof View ? (View) parent : null;
+        }
+        return true;
+    }
+
+    private static int dpToPx(View view, int dp) {
+        return Math.round(dp * view.getResources().getDisplayMetrics().density);
     }
 
     void onCountdownTick(GboardClipboardRuntimeSupport.CountdownBinding binding) {

@@ -42,6 +42,7 @@ final class GboardClipboardLoaderHookAdapter {
 
         long now = System.currentTimeMillis();
         GboardClipboardRuntimeSupport.RuntimeSettings settings = support.runtimeSettings();
+        GboardRamblerClipboardBackup.pruneExpiredTranscripts(context);
         long lastVisibleTimestamp = support.readLastVisibleTimestamp(handles, context);
         long overrideEffectiveCutoff = retentionFeature.effectiveVisibleCutoff(
                 now, settings.clipboardTtlMs, lastVisibleTimestamp);
@@ -61,6 +62,7 @@ final class GboardClipboardLoaderHookAdapter {
 
         long now = System.currentTimeMillis();
         GboardClipboardRuntimeSupport.RuntimeSettings settings = support.runtimeSettings();
+        GboardRamblerClipboardBackup.pruneExpiredTranscripts(context);
         long stockBaseCutoff = now - GboardClipboardRuntimeSupport.STOCK_CLIPBOARD_TTL_MS;
         long lastVisibleTimestamp = support.readLastVisibleTimestamp(handles, context);
         long stockEffectiveCutoff = Math.max(stockBaseCutoff, lastVisibleTimestamp);
