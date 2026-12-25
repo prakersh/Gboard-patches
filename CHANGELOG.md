@@ -1,3 +1,12 @@
+## [5.1.2](https://github.com/prakersh/Gboard-patches/compare/v5.1.1...v5.1.2) (2026-12-25)
+
+### ✨ Features
+
+* **Gboard:** **Clipboard**: every Rambler dictation result is also saved to clipboard history and expires after 1 hour; other clips keep your configured retention and pinned clips stay pinned.
+* **Gboard:** **Clipboard**: selection mode adds spacing so selection circles no longer overlap clip text.
+* **Gboard:** **Layout**: clipboard grid is minimal by default (expiry countdown and order index hidden).
+* **Gboard:** **Cursor trackpad**: press-and-hold spacebar trackpad mode is enabled by default.
+
 ## [5.1.1](https://github.com/jasonwu1994/Gboard-patches/compare/v5.1.0...v5.1.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
