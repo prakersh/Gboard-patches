@@ -5,14 +5,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jasonwu1994/Gboard-patches/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jasonwu1994/Gboard-patches?display_name=tag&label=Release&style=for-the-badge"></a>
-  <a href="https://github.com/jasonwu1994/Gboard-patches"><img alt="Total downloads" src="https://img.shields.io/github/downloads/jasonwu1994/Gboard-patches/total?label=Downloads&style=for-the-badge"></a>
-  <a href="https://morphe.software/add-source?github=jasonwu1994/Gboard-patches"><img alt="Add to Morphe" src="https://img.shields.io/badge/Morphe-Add%20Source-00A8FF?style=for-the-badge"></a>
-  <a href="https://github.com/jasonwu1994/Gboard-patches"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jasonwu1994/Gboard-patches?style=social"></a>
+  <a href="https://github.com/prakersh/Gboard-patches/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/prakersh/Gboard-patches?display_name=tag&label=Release&style=for-the-badge"></a>
+  <a href="https://github.com/prakersh/Gboard-patches"><img alt="Total downloads" src="https://img.shields.io/github/downloads/prakersh/Gboard-patches/total?label=Downloads&style=for-the-badge"></a>
+  <a href="https://morphe.software/add-source?github=prakersh/Gboard-patches"><img alt="Add to Morphe" src="https://img.shields.io/badge/Morphe-Add%20Source-00A8FF?style=for-the-badge"></a>
+  <a href="https://github.com/prakersh/Gboard-patches"><img alt="GitHub stars" src="https://img.shields.io/github/stars/prakersh/Gboard-patches?style=social"></a>
 </p>
 
 <p align="center">
-  <a href="https://ko-fi.com/jasonwu1994"><img height="40" alt="Buy me a coffee on Ko-fi" src="https://storage.ko-fi.com/cdn/kofi5.png?v=3"></a>
+  <a href="https://github.com/prakersh"><img height="40" alt="Buy me a coffee on Ko-fi" src="https://storage.ko-fi.com/cdn/kofi5.png?v=3"></a>
 </p>
 
 ## Overview
@@ -35,6 +35,8 @@ Features designed and built by this project rather than simply unlocking an exis
   <summary><code>Clipboard Enhancements</code></summary>
 
   Lets you enhance clipboard retention time, item count limits, preview lines, countdown and creation-time labels, order index, grid columns, and optionally render only the first 1,000 characters on each clipboard card.
+
+  This fork also ships a minimal clipboard layout by default (expiry countdown and order index hidden), adds selection-mode spacing so the selection circles no longer overlap clip text, and copies every Rambler dictation result into clipboard history with a one-hour expiry while other clips keep your configured retention and pinned clips stay pinned.
 </details>
 
 <details>
@@ -195,6 +197,8 @@ Features already present in Gboard that are exposed by enabling hidden settings,
   <summary><code>Advanced Voice Typing</code></summary>
 
   Enable Advanced Voice Typing with automatic punctuation, and separately enable automatic punctuation for Traditional Chinese voice typing, which does not support Advanced Voice Typing.
+
+  This fork also copies each Rambler dictation result to clipboard history with a one-hour expiry.
 </details>
 
 <details>
@@ -248,7 +252,7 @@ Features already present in Gboard that are exposed by enabling hidden settings,
 <details>
   <summary><code>Enable cursor trackpad mode</code></summary>
 
-  Enables the long-press-spacebar trackpad, cursor lock mode, and the required scrub-move preference.
+  Enables the long-press-spacebar trackpad, cursor lock mode, and the required scrub-move preference. Enabled by default in this fork.
 </details>
 
 <details>
@@ -325,8 +329,10 @@ Features tailored to Traditional Chinese and Zhuyin input workflows.
 
 Add this repository as a Morphe source:
 
-- [Open in Morphe](https://morphe.software/add-source?github=jasonwu1994/Gboard-patches)
-- Or manually add `https://github.com/jasonwu1994/Gboard-patches`
+- [Open in Morphe](https://morphe.software/add-source?github=prakersh/Gboard-patches)
+- Or manually add `https://github.com/prakersh/Gboard-patches`
+
+> **Fork note:** this repository is `prakersh/Gboard-patches`, a fork of `jasonwu1994/Gboard-patches`. The upstream source still reports its own release count and latest version; add the `prakersh` source above (or sideload the `.mpp` from the fork release) to see this fork's changes. The fork currently publishes **46 public patches** (the same 46 public patch entries as upstream, with the fork's changes folded into the existing **Clipboard Enhancements**, **Advanced Voice Typing**, and **Enable cursor trackpad mode** patches rather than adding a 47th public patch).
 
 ## Build
 

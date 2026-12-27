@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T14:30:00",
-  "description": "### ✨ Features\n\n* **Gboard: Clipboard**: every Rambler dictation result is also saved to clipboard history and expires after 1 hour; other clips keep your configured retention and pinned clips stay pinned.\n* **Gboard: Clipboard**: selection mode adds spacing so the selection circles no longer overlap clip text.\n* **Gboard: Layout**: the clipboard grid is now minimal by default (expiry countdown and order index hidden).\n* **Gboard: Cursor trackpad**: press-and-hold spacebar trackpad mode is now enabled by default.\n\n### ✨ 新功能\n\n* **Gboard：剪貼簿**：每次 Rambler 語音輸入結果都會自動存入剪貼簿紀錄，並於一小時後過期；其他剪貼簿項目維持原本設定的保存時間，釘選項目不會過期。\n* **Gboard：剪貼簿**：選取模式加入間距，選取圓圈不再遮住剪貼簿文字。\n* **Gboard：版面**：剪貼簿預設為精簡版面（隱藏倒數計時與順序編號）。\n* **Gboard：游標觸控板**：長按空白鍵的觸控板模式現在預設開啟。",
-  "download_url": "https://github.com/prakersh/Gboard-patches/releases/download/v5.1.2/patches-5.1.2.mpp",
+  "created_at": "2026-12-26T13:10:00",
+  "description": "### ✨ Features\n\n* **Gboard: Clipboard**: every Rambler dictation result is also saved to clipboard history and expires after 1 hour; other clips keep your configured retention and pinned clips stay pinned.\n* **Gboard: Clipboard**: selection mode adds spacing so the selection circles no longer overlap clip text.\n* **Gboard: Layout**: the clipboard grid is minimal by default (expiry countdown and order index hidden).\n* **Gboard: Cursor trackpad**: press-and-hold spacebar trackpad mode is enabled by default.\n\n### ✨ 新功能\n\n* **Gboard：剪貼簿**：每次 Rambler 語音輸入結果都會自動存入剪貼簿紀錄，並於一小時後過期；其他剪貼簿項目維持原本設定的保存時間，釘選項目不會過期。\n* **Gboard：剪貼簿**：選取模式加入間距，選取圓圈不再遮住剪貼簿文字。\n* **Gboard：版面**：剪貼簿預設為精簡版面（隱藏倒數計時與順序編號）。\n* **Gboard：游標觸控板**：長按空白鍵的觸控板模式現在預設開啟。",
+  "download_url": "https://github.com/prakersh/Gboard-patches/releases/download/v5.1.3/patches-5.1.3.mpp",
   "signature_download_url": "",
-  "version": "5.1.2"
+  "version": "5.1.3"
 }

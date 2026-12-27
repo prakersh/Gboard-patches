@@ -1,3 +1,9 @@
+## [5.1.3](https://github.com/prakersh/Gboard-patches/compare/v5.1.2...v5.1.3) (2026-12-26)
+
+### 📝 Documentation
+
+* **README**: point install links and badges at the `prakersh` fork source and document the fork's clipboard, Rambler backup, and trackpad defaults.
+
 ## [5.1.2](https://github.com/prakersh/Gboard-patches/compare/v5.1.1...v5.1.2) (2026-12-25)
 
 ### ✨ Features
