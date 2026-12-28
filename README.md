@@ -244,6 +244,12 @@ Features already present in Gboard that are exposed by enabling hidden settings,
 </details>
 
 <details>
+  <summary><code>Show All Emoji</code></summary>
+
+  Keep emoji that the system font can't draw in the emoji panel, usually as empty boxes. Off by default; turn it on in <code>Patches</code> settings, which also shows how many emoji your device is missing, what they look like, and which emoji sit next to them in the panel.
+</details>
+
+<details>
   <summary><code>Use Bluetooth Microphone</code></summary>
 
   Enables the <code>Voice typing &gt; Use Bluetooth microphone</code> setting and its related rollout gate.
@@ -332,7 +338,7 @@ Add this repository as a Morphe source:
 - [Open in Morphe](https://morphe.software/add-source?github=prakersh/Gboard-patches)
 - Or manually add `https://github.com/prakersh/Gboard-patches`
 
-> **Fork note:** this repository is `prakersh/Gboard-patches`, a fork of `jasonwu1994/Gboard-patches`. The upstream source still reports its own release count and latest version; add the `prakersh` source above (or sideload the `.mpp` from the fork release) to see this fork's changes. The fork currently publishes **46 public patches** (the same 46 public patch entries as upstream, with the fork's changes folded into the existing **Clipboard Enhancements**, **Advanced Voice Typing**, and **Enable cursor trackpad mode** patches rather than adding a 47th public patch).
+> **Fork note:** this repository is `prakersh/Gboard-patches`, a fork of `jasonwu1994/Gboard-patches`. The upstream source still reports its own release count and latest version; add the `prakersh` source above (or sideload the `.mpp` from the fork release) to see this fork's changes. The fork currently publishes **47 public patches** (the same 47 public patch entries as upstream, including **Show All Emoji**, with the fork's changes folded into the existing **Clipboard Enhancements**, **Advanced Voice Typing**, and **Enable cursor trackpad mode** patches rather than adding an extra public patch).
 
 ## Build
 
